@@ -6,33 +6,33 @@
 body {
     background-color: var(--primary_color);
     color: var(--tertiary_color);
-    font-size: 40px;
+    font-size: 120px;
     margin: auto;
     text-align: center;
 }
 .navbar {
     .navlink{
         color: var(--tertiary_color);
-        font-size: 20px;
-        margin-right: 35px;
-        margin-left: 35px;
+        font-size: 80px;
+        margin-right: 150px;
+        margin-left: 150px;
         text-align: center;
     }
 }
 img{
-    max-width: 25%;
-    height: 512px;
+    max-width: 100%;
+    height: 2500px;
     width: auto;
 }
 ul{
     list-style: circle;
     text-align: left;
-    margin-left: 5%;
-    margin-right: 2.5%;
+    margin-left: 20%;
+    margin-right: 10%;
 }
 p{
-    margin-left: 5%;
-    margin-right: 5%;
+    margin-left: 20%;
+    margin-right: 20%;
 }
 button {
     background-color: var(--primary_color);
