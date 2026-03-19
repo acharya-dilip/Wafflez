@@ -16,6 +16,10 @@ function changeStyle() {
         document.documentElement.style.setProperty('--primary_color', 'black');
         document.documentElement.style.setProperty('--secondary_color', '#00fd47');
         document.documentElement.style.setProperty('--tertiary_color', '#1a4a01');
+    }else if(styleStatus === "rark"){
+        document.documentElement.style.setProperty('--primary_color', 'black');
+        document.documentElement.style.setProperty('--secondary_color', 'red');
+        document.documentElement.style.setProperty('--tertiary_color', 'maroon');
     }
 
 }
@@ -27,23 +31,33 @@ document.addEventListener('keydown', (e) => {
     keebInput += e.key.toLowerCase();
 
     if (keebInput === "hh") {
-
-        window.location.href = "Home.html";
+        window.location.href = "index.html";
         playSound();
-    }
-    if (keebInput === "aa") {
+        keebInput='';
+    }else if (keebInput === "aa") {
         window.location.href = "Why_Neovim.html";
         playSound();
+        keebInput='';
+    }else if (keebInput === "ll") {
+        styleStatus = "light";
+        changeStyle();
+        keebInput='';
+    }else if (keebInput === "dd") {
+        styleStatus = "dark";
+        changeStyle();
+        keebInput='';
+    }else if (keebInput === "rd") {
+        styleStatus="rark";
+        changeStyle();
+        keebInput='';
     }
+
 });
 
-//Code for Home Page
 
 
 
 function changeButtonPressed() {
-
-
 
     changeImageHome();
     changeStyle();
@@ -76,27 +90,38 @@ function changeImageHome() {
 
 function changeMeme() {
     document.getElementById("meme").src = meme;
-    if (styleStatus === "light") {
-        changeStyle();
         meme = "src/pic6.webp";
         document.getElementById("meme").src = meme;
+        styleStatus = "light";
+        changeStyle();
         playSadSound();
-    }
     setTimeout(function(){
         meme = "src/pic4.jpg";
         document.getElementById("meme").src = meme;
         styleStatus = "dark";
         changeStyle();
-    },5000);
+    },8000);
 }
+
+
 function playSadSound() {
     const sadSound = new Audio("src/sad.mp3");
     sadSound.play();
     setTimeout(function(){
         sadSound.pause();
-    },5000);
+    },8000);
 }
 function playSound() {
     const sound = new Audio("src/uwu.mp3");
     sound.play();
+}
+
+
+function changeThemeToRarkOrDark() {
+    if(styleStatus === "dark" || styleStatus === "light"){
+        styleStatus = "rark";
+    }else if(styleStatus === "rark"){
+        styleStatus = "dark";
+    }
+    changeStyle();
 }
